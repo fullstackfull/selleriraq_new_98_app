@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "955084959230",
+    "project_id": "iraq-cosmetics-manger",
+    "storage_bucket": "iraq-cosmetics-manger.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:955084959230:android:f055639d4ec0b4dbaa24af",
+        "android_client_info": {
+          "package_name": "com.iraqcosmeticsmanger.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "955084959230-3gm6dc9mncpjol7vbcbf1ne2uie2nsqj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.iraqcosmeticsmanger.app",
+            "certificate_hash": "fef49fdece945915fce4a33baed7c6dc136d3813"
+          }
+        },
+        {
+          "client_id": "955084959230-hv6fj9vql2a3duvkib90gda083d8tqfo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMIv6KGDUFwXtP-hejMX9QnyxSoo_qwpM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "955084959230-hv6fj9vql2a3duvkib90gda083d8tqfo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "955084959230-m72j29m4erf68rdtsc3inof775ualm2l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.iraqcosmeticsmanger.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
