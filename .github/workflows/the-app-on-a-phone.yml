@@ -79,6 +79,8 @@ jobs:
           git clone --quiet --depth 1 --branch main "https://github.com/$GITHUB_REPOSITORY.git" ../before
           bash ../aura/scripts/ci/the-firebase-project-of-nobody.sh ../before/android/app/google-services.json
           git -C ../before log -1 --format='%H %s'
+          # A debug build of main names another package beside the app's own, and the tools of today refuse that. What is published is not built from these two files.
+          sed -i 's/ package="[^"]*"//' ../before/android/app/src/{debug,profile}/AndroidManifest.xml
       - name: Build the app before the phone takes its share of the machine
         run: |
           # The build's own processes end with the build: left alive they keep up to five gigabytes beside a phone that needs four.
@@ -177,6 +179,12 @@ jobs:
         run: |
           xcodebuild -version
           flutter pub get
+      - name: A build that is only tried sends nothing to Firebase
+        run: |
+          # The project ends every build by sending its symbols to the shop's own Firebase, with a tool this machine does not have.
+          mkdir -p "$HOME/.pub-cache/bin"
+          printf '#!/bin/sh\nexit 0\n' > "$HOME/.pub-cache/bin/flutterfire"
+          chmod +x "$HOME/.pub-cache/bin/flutterfire"
       - name: Build without a signature
         run: flutter build ios --simulator --debug
       - name: What was built
