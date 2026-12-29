@@ -303,7 +303,7 @@ class PlatformCardFilm extends StatelessWidget {
                               color: AuraPalette.dark.surfaceAlt,
                               child: const Center(
                                   child: Icon(Icons.image_outlined,
-                                      size: 30, color: Color(0xFFB9C9BF))))
+                                      size: 30, color: Color(0xFFD1C3B9))))
                           : PlatformPicture(
                               address: card.picture,
                               size: 104,
