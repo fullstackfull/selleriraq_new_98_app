@@ -126,20 +126,22 @@ flutter:
     - assets/language/
     - assets/svg/
     - assets/scenes/
+    - assets/font/kufam/OFL.txt
+    - assets/font/montserrat/OFL.txt
 
   fonts:
-    # The two families of the look, each under the SIL Open Font License beside it: Tajawal for a page
-    # in Arabic, Montserrat for one in English. AuraFigures is Montserrat again, as one variable file
-    # that keeps only digits, signs and Latin letters: the thin figures of both languages.
-    - family: Tajawal
+    # The two families of the shop, each under the SIL Open Font License beside it: the first for a page in
+    # Arabic, the second for one in English. AuraFigures is the second again, as one variable file that
+    # keeps only digits, signs and Latin letters: the thin figures of both languages.
+    - family: Kufam
       fonts:
-        - asset: assets/font/tajawal/Tajawal-Regular.ttf
+        - asset: assets/font/kufam/Kufam-Regular.ttf
           weight: 400
-        - asset: assets/font/tajawal/Tajawal-Medium.ttf
+        - asset: assets/font/kufam/Kufam-Medium.ttf
           weight: 500
-        - asset: assets/font/tajawal/Tajawal-Bold.ttf
+        - asset: assets/font/kufam/Kufam-Bold.ttf
           weight: 700
-        - asset: assets/font/tajawal/Tajawal-ExtraBold.ttf
+        - asset: assets/font/kufam/Kufam-ExtraBold.ttf
           weight: 800
     - family: Montserrat
       fonts:
