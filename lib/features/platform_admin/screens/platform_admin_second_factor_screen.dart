@@ -224,6 +224,8 @@ class _PlatformAdminSecondFactorScreenState
     // A code that was refused is not tried again. One that never got an answer is kept, to be sent again.
     if (mounted &&
         _controller.secondFactorFailure?.kind ==
-            PlatformAdminFailureKind.unauthenticated) _code.clear();
+            PlatformAdminFailureKind.unauthenticated) {
+      _code.clear();
+    }
   }
 }

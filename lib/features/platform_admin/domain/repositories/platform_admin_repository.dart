@@ -146,8 +146,9 @@ class PlatformAdminRepository
   @override
   Future<PlatformAdminResult<PlatformAdminProfile?>> restore() async {
     final StoredPlatformSession? stored = await tokenStore.read();
-    if (stored == null)
+    if (stored == null) {
       return const PlatformAdminResult<PlatformAdminProfile?>.success(null);
+    }
 
     final DateTime? expiresAt = stored.expiresAt;
     if (expiresAt != null && !expiresAt.isAfter(_now())) {
@@ -796,13 +797,15 @@ class PlatformAdminRepository
     bool endsSessionOnRefusal = true,
   }) async {
     final String? token = _token;
-    if (token == null)
+    if (token == null) {
       return PlatformAdminResult<T>.failure(
           const PlatformAdminFailure.unauthenticated());
+    }
 
     final PlatformAdminResult<PlatformAdminReply> result = await call(token);
-    if (endsSessionOnRefusal)
+    if (endsSessionOnRefusal) {
       await _dropSessionIfRefused(result.failure, token);
+    }
     return _shaped(result, parse);
   }
 
@@ -816,9 +819,10 @@ class PlatformAdminRepository
     T? Function(PlatformAdminFileReply reply) parse,
   ) async {
     final String? token = _token;
-    if (token == null)
+    if (token == null) {
       return PlatformAdminResult<T>.failure(
           const PlatformAdminFailure.unauthenticated());
+    }
 
     final PlatformAdminResult<PlatformAdminFileReply> result =
         await call(token);
@@ -838,7 +842,9 @@ class PlatformAdminRepository
   Future<void> _dropSessionIfRefused(
       PlatformAdminFailure? failure, String token) async {
     if (failure?.kind == PlatformAdminFailureKind.unauthenticated &&
-        token == _token) await _forget();
+        token == _token) {
+      await _forget();
+    }
   }
 
   PlatformAdminResult<T> _shaped<T>(

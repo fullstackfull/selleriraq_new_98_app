@@ -194,7 +194,9 @@ class PlatformAdminApiClient {
     if (name == null ||
         name.isEmpty ||
         name.contains('/') ||
-        name.contains(r'\')) return null;
+        name.contains(r'\')) {
+      return null;
+    }
     return name;
   }
 

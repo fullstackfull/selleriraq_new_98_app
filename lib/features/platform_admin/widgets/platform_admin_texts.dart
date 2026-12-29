@@ -123,11 +123,13 @@ abstract final class PlatformAdminTexts {
   /// absence of a problem and not a state worth labelling.
   static String? stockState(
       BuildContext context, PlatformProductModel product) {
-    if (product.oversold)
+    if (product.oversold) {
       return getTranslated('platform_admin_product_oversold', context)!;
+    }
     if (product.stock == 0) return getTranslated('out_of_stock', context)!;
-    if (product.low)
+    if (product.low) {
       return getTranslated('platform_admin_product_low', context)!;
+    }
 
     return null;
   }
@@ -380,12 +382,14 @@ abstract final class PlatformAdminTexts {
   /// The name of a version of a design: a person's own words, or one of the two the server writes by itself.
   static String themeVersion(BuildContext context, String label) {
     final String? of = RegExp(r'^Draft of #(\d+)$').firstMatch(label)?.group(1);
-    if (of != null)
+    if (of != null) {
       return '${getTranslated('platform_admin_theme_version_draft_of', context)!} #$of';
+    }
     final String? restored =
         RegExp(r'^Restored from #(\d+)$').firstMatch(label)?.group(1);
-    if (restored != null)
+    if (restored != null) {
       return '${getTranslated('platform_admin_theme_version_restored_from', context)!} #$restored';
+    }
 
     return switch (label) {
       'Imported' =>
@@ -462,10 +466,12 @@ abstract final class PlatformAdminTexts {
 
     final String name = topic.substring(ofThePlatform.length);
     final String? level = RegExp(r'^level_(\d+)$').firstMatch(name)?.group(1);
-    if (level != null)
+    if (level != null) {
       return '${getTranslated('platform_admin_topic_level', context)!} $level';
-    if (!name.endsWith(ofHealth))
+    }
+    if (!name.endsWith(ofHealth)) {
       return marketName(context, name.toUpperCase());
+    }
 
     final String market = marketName(context,
         name.substring(0, name.length - ofHealth.length).toUpperCase());
@@ -729,10 +735,12 @@ abstract final class PlatformAdminTexts {
   static String auditActor(BuildContext context, PlatformAuditLine line,
       {required int? me}) {
     final int? adminId = line.adminId;
-    if (adminId == null)
+    if (adminId == null) {
       return getTranslated('platform_admin_audit_operator', context)!;
-    if (adminId == me)
+    }
+    if (adminId == me) {
       return getTranslated('platform_admin_audit_you', context)!;
+    }
 
     return '${getTranslated('platform_admin_audit_admin', context)!} $adminId';
   }
@@ -1249,8 +1257,9 @@ abstract final class PlatformAdminTexts {
   /// "Try again at 12:35", with the time the API named.
   static String _tryAgain(BuildContext context, PlatformAdminFailure failure) {
     final DateTime? retryAt = failure.retryAt;
-    if (retryAt == null)
+    if (retryAt == null) {
       return getTranslated('platform_admin_try_again_later', context)!;
+    }
 
     return '${getTranslated('platform_admin_try_again_at', context)!} ${tryAgainClock(retryAt)}';
   }

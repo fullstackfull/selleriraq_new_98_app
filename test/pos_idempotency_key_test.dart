@@ -138,8 +138,9 @@ void main() {
         expect(answer.response?.statusCode, isRefused ? status : isNull,
             reason:
                 'a sale with no answer goes to the outbox and is sent again');
-        if (isRefused)
+        if (isRefused) {
           expect('${answer.error}', 'Paid amount is less than total amount');
+        }
       });
     }
 

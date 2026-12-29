@@ -1140,8 +1140,9 @@ void main() {
         () async {
       final PlatformAdminRepository repository = await signedIn(ScriptedAdapter(
           (RequestOptions options, RecordedRequest request) async {
-        if (request.uri.path.endsWith('/auth/login'))
+        if (request.uri.path.endsWith('/auth/login')) {
           return ScriptedAdapter.reply('login_success');
+        }
         throw DioException.connectionError(
             requestOptions: options, reason: 'no route');
       }));

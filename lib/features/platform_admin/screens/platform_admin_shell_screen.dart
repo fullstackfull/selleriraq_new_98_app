@@ -40,8 +40,9 @@ class _PlatformAdminShellScreenState extends State<PlatformAdminShellScreen> {
   void _restoreSession() {
     final PlatformAdminController controller =
         Provider.of<PlatformAdminController>(context, listen: false);
-    if (controller.stage != PlatformAdminStage.signedIn)
+    if (controller.stage != PlatformAdminStage.signedIn) {
       controller.restoreSession();
+    }
   }
 
   @override

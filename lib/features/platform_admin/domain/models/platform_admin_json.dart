@@ -25,8 +25,9 @@ abstract final class PlatformJson {
   /// decided by the caller.
   static int? integer(Object? value) {
     if (value is int) return value;
-    if (value is num && value.isFinite && value == value.truncateToDouble())
+    if (value is num && value.isFinite && value == value.truncateToDouble()) {
       return value.toInt();
+    }
     if (value is String) return int.tryParse(value.trim());
     return null;
   }
